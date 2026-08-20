@@ -13,7 +13,7 @@ on:
 
 jobs:
   build-and-test:
-    runs-on: macos-15
+    runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
 
@@ -26,37 +26,20 @@ jobs:
       - name: Build (iOS Simulator)
         run: |
           set -o pipefail
-          xcodebuild build \
-            -scheme WakelineSDK \
-            -destination 'generic/platform=iOS Simulator' \
-            -skipMacroValidation \
-            | tail -40
+          xcodebuild build -scheme WakelineSDK -destination 'generic/platform=iOS Simulator' | tail -40
 
       # Pick whatever iOS simulator the runner image actually ships; pinning a
-      # device name breaks every time the image updates.
+      # device name breaks every time the image updates. Kept to one line — a
+      # multi-line script here would have to out-dent past the YAML block.
       - name: Pick a simulator
         id: sim
         run: |
-          UDID=$(xcrun simctl list devices available -j | python3 -c '
-import json, sys
-devices = json.load(sys.stdin)["devices"]
-for runtime, entries in devices.items():
-    if "iOS" not in runtime:
-        continue
-    for d in entries:
-        if d.get("isAvailable"):
-            print(d["udid"])
-            raise SystemExit
-')
-          if [ -z "$UDID" ]; then echo "No iOS simulator available" >&2; exit 1; fi
+          UDID=$(xcrun simctl list devices available -j | python3 -c "import json,sys; d=json.load(sys.stdin)['devices']; print(next((x['udid'] for k,v in d.items() if 'iOS' in k for x in v if x.get('isAvailable')), ''))")
+          if [ -z "$UDID" ]; then echo "No iOS simulator available on this runner" >&2; exit 1; fi
+          echo "Using simulator $UDID"
           echo "udid=$UDID" >> "$GITHUB_OUTPUT"
-          xcrun simctl list devices available | grep -A2 iOS | head -5
 
       - name: Test (iOS Simulator)
         run: |
           set -o pipefail
-          xcodebuild test \
-            -scheme WakelineSDK \
-            -destination "id=${{ steps.sim.outputs.udid }}" \
-            -skipMacroValidation \
-            | tail -40
+          xcodebuild test -scheme WakelineSDK -destination "id=${{ steps.sim.outputs.udid }}" | tail -40
