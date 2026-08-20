@@ -21,7 +21,7 @@ https://github.com/rajgupttaa/wakeline-ios.git
 …or add it to your `Package.swift`:
 
 ```swift
-.package(url: "https://github.com/rajgupttaa/wakeline-ios.git", from: "0.1.0")
+.package(url: "https://github.com/rajgupttaa/wakeline-ios.git", from: "0.2.0")
 ```
 
 Then `import WakelineSDK`.
