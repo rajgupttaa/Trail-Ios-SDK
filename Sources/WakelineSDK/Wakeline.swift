@@ -4,7 +4,7 @@ import UIKit
 /// Wakeline — native in-app onboarding for iOS.
 ///
 /// ```swift
-/// Wakeline.shared.start(apiKey: "trl_pub_…", host: "https://app.usewakeline.io")
+/// Wakeline.shared.start(apiKey: "trl_pub_…", host: "https://wakeline.io")
 /// Wakeline.shared.identify("user_42", traits: ["name": "Ellen Ripley", "plan": "pro"])
 /// Wakeline.shared.screen("home")          // fires url_match-triggered guides
 /// Wakeline.shared.track("clicked_upgrade") // fires event-triggered guides
@@ -28,7 +28,7 @@ public final class Wakeline {
     /// Initialize Wakeline and fetch this project's published guides.
     /// - Parameters:
     ///   - apiKey: your publishable key (`trl_pub_…`).
-    ///   - host: the Wakeline API host, e.g. `https://app.usewakeline.io`.
+    ///   - host: the Wakeline API host, e.g. `https://wakeline.io`.
     public func start(apiKey: String, host: String) {
         guard !started else { return }
         started = true

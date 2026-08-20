@@ -34,7 +34,7 @@ import WakelineSDK
 // App launch (e.g. in your App init or AppDelegate):
 Wakeline.shared.start(
     apiKey: "trl_pub_…",                 // your publishable key
-    host: "https://app.usewakeline.io"      // your Wakeline API host
+    host: "https://wakeline.io"      // your Wakeline API host
 )
 
 // After login — identify the user (+ traits to target & label them):

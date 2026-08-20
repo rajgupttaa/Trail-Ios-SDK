@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.2.1
+
+Corrects the documented API host to `https://wakeline.io`.
+
+0.2.0 documented `https://app.usewakeline.io`, which does not resolve —
+`usewakeline.io` was never a registered domain. Anyone who copied the README
+would have pointed the SDK at nothing. No code behaviour changed; `host:` has
+always been whatever you pass to `start`.
+
+```diff
+-Wakeline.shared.start(apiKey: "trl_pub_…", host: "https://app.usewakeline.io")
++Wakeline.shared.start(apiKey: "trl_pub_…", host: "https://wakeline.io")
+```
+
 ## 0.2.0
 
 Renamed from Trail to Wakeline. **Source-breaking** — the product ships as
@@ -21,7 +35,7 @@ To upgrade, rename the import and the facade:
 - `UserDefaults` keys `trail.*` → `wakeline.*`. This resets the anonymous id and
   frequency state on upgrade, so a guide capped at "show once" may show again.
 - Documented host corrected to `https://app.usewakeline.io`; `app.usetrail.io`
-  never resolved.
+  never resolved. (Both were wrong — see 0.2.1.)
 - Publishable key prefix is unchanged (`trl_pub_…`) — that is what the server
   issues.
 - Added CI: every push now builds and tests against a real iOS SDK on a macOS

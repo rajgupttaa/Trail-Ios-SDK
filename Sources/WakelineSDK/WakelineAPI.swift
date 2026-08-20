@@ -3,7 +3,7 @@ import Foundation
 /// Networking against the same public endpoints as the web SDK. All calls fail
 /// silently (return nil / no-op) so Wakeline never breaks the host app.
 struct WakelineAPI {
-    let host: String   // e.g. https://app.usewakeline.io  (no trailing slash)
+    let host: String   // e.g. https://wakeline.io  (no trailing slash)
     let key: String
     let session: URLSession
 
