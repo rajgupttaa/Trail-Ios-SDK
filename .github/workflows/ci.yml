@@ -1,0 +1,62 @@
+name: CI
+
+# The package is iOS-only (it imports UIKit), so it cannot be built on a machine
+# without Xcode and the iOS SDK — `swift build` on its own targets macOS and
+# fails at `import UIKit`. This runs the real thing on a macOS runner, and is
+# what gates a release tag.
+on:
+  push:
+    branches: [main]
+    tags: ["*"]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build-and-test:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Toolchain
+        run: |
+          xcodebuild -version
+          swift --version
+          xcrun --sdk iphonesimulator --show-sdk-path
+
+      - name: Build (iOS Simulator)
+        run: |
+          set -o pipefail
+          xcodebuild build \
+            -scheme WakelineSDK \
+            -destination 'generic/platform=iOS Simulator' \
+            -skipMacroValidation \
+            | tail -40
+
+      # Pick whatever iOS simulator the runner image actually ships; pinning a
+      # device name breaks every time the image updates.
+      - name: Pick a simulator
+        id: sim
+        run: |
+          UDID=$(xcrun simctl list devices available -j | python3 -c '
+import json, sys
+devices = json.load(sys.stdin)["devices"]
+for runtime, entries in devices.items():
+    if "iOS" not in runtime:
+        continue
+    for d in entries:
+        if d.get("isAvailable"):
+            print(d["udid"])
+            raise SystemExit
+')
+          if [ -z "$UDID" ]; then echo "No iOS simulator available" >&2; exit 1; fi
+          echo "udid=$UDID" >> "$GITHUB_OUTPUT"
+          xcrun simctl list devices available | grep -A2 iOS | head -5
+
+      - name: Test (iOS Simulator)
+        run: |
+          set -o pipefail
+          xcodebuild test \
+            -scheme WakelineSDK \
+            -destination "id=${{ steps.sim.outputs.udid }}" \
+            -skipMacroValidation \
+            | tail -40
