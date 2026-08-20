@@ -1,40 +1,40 @@
 import Foundation
 import UIKit
 
-/// Trail — native in-app onboarding for iOS.
+/// Wakeline — native in-app onboarding for iOS.
 ///
 /// ```swift
-/// Trail.shared.start(apiKey: "trl_pub_…", host: "https://app.usetrail.io")
-/// Trail.shared.identify("user_42", traits: ["name": "Ellen Ripley", "plan": "pro"])
-/// Trail.shared.screen("home")          // fires url_match-triggered guides
-/// Trail.shared.track("clicked_upgrade") // fires event-triggered guides
-/// Trail.shared.show("flow_id")          // present a specific guide on demand
-/// Trail.shared.reset()                  // on logout
+/// Wakeline.shared.start(apiKey: "trl_pub_…", host: "https://app.usewakeline.io")
+/// Wakeline.shared.identify("user_42", traits: ["name": "Ellen Ripley", "plan": "pro"])
+/// Wakeline.shared.screen("home")          // fires url_match-triggered guides
+/// Wakeline.shared.track("clicked_upgrade") // fires event-triggered guides
+/// Wakeline.shared.show("flow_id")          // present a specific guide on demand
+/// Wakeline.shared.reset()                  // on logout
 /// ```
 ///
-/// Every call is safe to make before `start` completes and never throws — Trail
+/// Every call is safe to make before `start` completes and never throws — Wakeline
 /// fails silently so it can't break the host app.
-public final class Trail {
-    public static let shared = Trail()
+public final class Wakeline {
+    public static let shared = Wakeline()
     private init() {}
 
-    private var api: TrailAPI?
+    private var api: WakelineAPI?
     private var store: UserStore?
     private var events: EventQueue?
     private var frequency: FrequencyStore?
     private var engine: FlowEngine?
     private var started = false
 
-    /// Initialize Trail and fetch this project's published guides.
+    /// Initialize Wakeline and fetch this project's published guides.
     /// - Parameters:
     ///   - apiKey: your publishable key (`trl_pub_…`).
-    ///   - host: the Trail API host, e.g. `https://app.usetrail.io`.
+    ///   - host: the Wakeline API host, e.g. `https://app.usewakeline.io`.
     public func start(apiKey: String, host: String) {
         guard !started else { return }
         started = true
 
         let store = UserStore()
-        let api = TrailAPI(host: host, key: apiKey)
+        let api = WakelineAPI(host: host, key: apiKey)
         let events = EventQueue(api: api, store: store)
         let frequency = FrequencyStore()
         self.store = store
@@ -81,7 +81,7 @@ public final class Trail {
         Task { @MainActor in self.engine?.event(event, props: props) }
     }
 
-    /// Tell Trail which screen the user is on — fires url_match-triggered guides
+    /// Tell Wakeline which screen the user is on — fires url_match-triggered guides
     /// (the native analogue of a web page navigation).
     public func screen(_ name: String) {
         Task { @MainActor in self.engine?.screen(name) }

@@ -160,7 +160,7 @@ struct OverlayRoot: View {
     var body: some View {
         ZStack {
             if let step = presenter.currentStep {
-                let theme = TrailTheme.resolve(project: presenter.projectTheme,
+                let theme = WakelineTheme.resolve(project: presenter.projectTheme,
                                                flow: presenter.flow?.theme,
                                                content: step.content)
                 switch step.type {

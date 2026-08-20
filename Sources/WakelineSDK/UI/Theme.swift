@@ -3,7 +3,7 @@ import SwiftUI
 /// Resolved visual theme for a step — project brand merged with any per-flow
 /// theme override, then per-step content overrides. Mirrors the cascade the web
 /// renderer applies (project → guide → step).
-struct TrailTheme {
+struct WakelineTheme {
     var accent: Color = Color(hex: "#6D28D9") ?? .purple
     var textColor: Color = Color(hex: "#16121F") ?? .primary
     var background: Color = .white
@@ -13,11 +13,11 @@ struct TrailTheme {
 
     static func resolve(project: [String: JSONValue],
                         flow: [String: JSONValue]?,
-                        content: StepContent) -> TrailTheme {
+                        content: StepContent) -> WakelineTheme {
         var merged = project
         if let flow { for (k, v) in flow { merged[k] = v } }
 
-        var t = TrailTheme()
+        var t = WakelineTheme()
         if let c = color(merged, ["accent", "primary", "primaryColor", "brandColor"]) { t.accent = c }
         if let c = color(merged, ["textColor", "text"]) { t.textColor = c }
         if let c = color(merged, ["bgColor", "background", "surface"]) { t.background = c }

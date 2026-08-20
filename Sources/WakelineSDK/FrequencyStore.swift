@@ -5,7 +5,7 @@ import Foundation
 /// Persisted locally; can be seeded from the server's cross-device state.
 final class FrequencyStore {
     private let defaults: UserDefaults
-    private let key = "trail.flowState"
+    private let key = "wakeline.flowState"
 
     // flowId -> "completed" | "dismissed" | "suppressed" | "seen"
     private var state: [String: String]

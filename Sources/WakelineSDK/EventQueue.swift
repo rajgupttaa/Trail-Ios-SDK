@@ -3,16 +3,16 @@ import Foundation
 /// Buffers analytics events and flushes them in batches — on size, on a timer,
 /// and when the app backgrounds. Thread-safe via a serial queue.
 final class EventQueue {
-    private let api: TrailAPI
+    private let api: WakelineAPI
     private let store: UserStore
-    private let lock = DispatchQueue(label: "io.trail.eventqueue")
+    private let lock = DispatchQueue(label: "io.wakeline.eventqueue")
     private var buffer: [OutgoingEvent] = []
     private var timer: DispatchSourceTimer?
 
     private let maxBatch = 50
     private let flushInterval: TimeInterval = 5
 
-    init(api: TrailAPI, store: UserStore) {
+    init(api: WakelineAPI, store: UserStore) {
         self.api = api
         self.store = store
         startTimer()

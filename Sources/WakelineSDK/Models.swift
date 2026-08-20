@@ -148,7 +148,7 @@ public struct UserState: Codable {
 
 // MARK: - Outgoing events
 
-public enum TrailEventType: String, Codable {
+public enum WakelineEventType: String, Codable {
     case flowStarted = "FLOW_STARTED"
     case flowCompleted = "FLOW_COMPLETED"
     case flowDismissed = "FLOW_DISMISSED"
@@ -158,7 +158,7 @@ public enum TrailEventType: String, Codable {
 }
 
 public struct OutgoingEvent: Codable {
-    public let type: TrailEventType
+    public let type: WakelineEventType
     public var flowId: String?
     public var stepId: String?
     public var name: String?
@@ -166,7 +166,7 @@ public struct OutgoingEvent: Codable {
     public let ts: Int
     public let eventId: String
 
-    public init(type: TrailEventType, flowId: String? = nil, stepId: String? = nil,
+    public init(type: WakelineEventType, flowId: String? = nil, stepId: String? = nil,
                 name: String? = nil, props: [String: JSONValue]? = nil) {
         self.type = type
         self.flowId = flowId

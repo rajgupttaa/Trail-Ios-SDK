@@ -1,7 +1,7 @@
-# Trail iOS SDK
+# Wakeline iOS SDK
 
 Native, no-code in-app onboarding for iOS — tooltips, modals, banners, surveys,
-and checklists driven from the Trail dashboard. The SDK talks to the same public
+and checklists driven from the Wakeline dashboard. The SDK talks to the same public
 API as the web SDK (`/api/sdk/flows`, `/api/sdk/state`, `/api/ingest`) and
 renders guides as **native SwiftUI** (no WebView).
 
@@ -15,49 +15,49 @@ renders guides as **native SwiftUI** (no WebView).
 Swift Package Manager. In Xcode: **File → Add Packages…** and paste the repo URL:
 
 ```
-https://github.com/rajgupttaa/Trail-Ios-SDK.git
+https://github.com/rajgupttaa/wakeline-ios.git
 ```
 
 …or add it to your `Package.swift`:
 
 ```swift
-.package(url: "https://github.com/rajgupttaa/Trail-Ios-SDK.git", from: "0.1.0")
+.package(url: "https://github.com/rajgupttaa/wakeline-ios.git", from: "0.1.0")
 ```
 
-Then `import TrailSDK`.
+Then `import WakelineSDK`.
 
 ## Quick start
 
 ```swift
-import TrailSDK
+import WakelineSDK
 
 // App launch (e.g. in your App init or AppDelegate):
-Trail.shared.start(
+Wakeline.shared.start(
     apiKey: "trl_pub_…",                 // your publishable key
-    host: "https://app.usetrail.io"      // your Trail API host
+    host: "https://app.usewakeline.io"      // your Wakeline API host
 )
 
 // After login — identify the user (+ traits to target & label them):
-Trail.shared.identify("user_42", traits: [
+Wakeline.shared.identify("user_42", traits: [
     "name": "Ellen Ripley",
     "email": "ellen@acme.test",
     "plan": "pro",
 ])
 
-// Tell Trail which screen the user is on (fires url_match guides):
-Trail.shared.screen("home")
+// Tell Wakeline which screen the user is on (fires url_match guides):
+Wakeline.shared.screen("home")
 
 // Track a custom event (fires event-triggered guides + analytics):
-Trail.shared.track("clicked_upgrade", properties: ["from": "navbar"])
+Wakeline.shared.track("clicked_upgrade", properties: ["from": "navbar"])
 
 // Present a specific guide on demand:
-Trail.shared.show("flow_id")
+Wakeline.shared.show("flow_id")
 
 // On logout:
-Trail.shared.reset()
+Wakeline.shared.reset()
 ```
 
-Every call is safe to make before `start()` finishes and **never throws** — Trail
+Every call is safe to make before `start()` finishes and **never throws** — Wakeline
 fails silently so it can never break your app.
 
 ## How triggers map to native
@@ -65,9 +65,9 @@ fails silently so it can never break your app.
 | Web trigger      | Native equivalent                                             |
 |------------------|---------------------------------------------------------------|
 | `page_load`      | Fires after `start()` (and after `identify`) for the session  |
-| `url_match`      | Matched against the name you pass to `Trail.shared.screen(_:)` |
-| `event`          | Fired by `Trail.shared.track(_:)` when the names match         |
-| `manual`         | `Trail.shared.show(_:)`                                        |
+| `url_match`      | Matched against the name you pass to `Wakeline.shared.screen(_:)` |
+| `event`          | Fired by `Wakeline.shared.track(_:)` when the names match         |
+| `manual`         | `Wakeline.shared.show(_:)`                                        |
 | `element_click`  | Treated as manual (no DOM on native)                          |
 
 Targeting (audience + AND/OR trait rules) and frequency caps
@@ -84,8 +84,8 @@ like the web SDK — the rule engine is a direct port, covered by unit tests.
 ## Architecture
 
 ```
-Trail (public facade)
- ├─ TrailAPI         networking → /api/sdk/flows, /api/sdk/state, /api/ingest
+Wakeline (public facade)
+ ├─ WakelineAPI         networking → /api/sdk/flows, /api/sdk/state, /api/ingest
  ├─ UserStore        identity + traits (thread-safe, persisted)
  ├─ EventQueue       batched analytics (size/timer/background flush)
  ├─ FrequencyStore   ONCE / EVERY_VISIT / UNTIL_DONE + don't-show-again
@@ -98,7 +98,7 @@ Trail (public facade)
 
 ## Roadmap
 
-- Tooltip / hotspot renderers (anchor to a native view via a `Trail.anchor(_:id:)`
+- Tooltip / hotspot renderers (anchor to a native view via a `Wakeline.anchor(_:id:)`
   registry, since there's no DOM selector on native).
 - Survey (NPS / rating / choice / text) and Checklist renderers.
 - Session replay capture (native view-hierarchy snapshots).

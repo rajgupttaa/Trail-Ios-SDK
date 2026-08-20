@@ -4,7 +4,7 @@ import SwiftUI
 /// Non-blocking — the app underneath stays interactive (passthrough window).
 struct BannerView: View {
     let step: StepConfig
-    let theme: TrailTheme
+    let theme: WakelineTheme
     @ObservedObject var presenter: Presenter
 
     private var c: StepContent { step.content }

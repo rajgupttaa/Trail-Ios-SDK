@@ -1,5 +1,5 @@
 import XCTest
-@testable import TrailSDK
+@testable import WakelineSDK
 
 final class TargetingTests: XCTestCase {
 
@@ -54,7 +54,7 @@ final class TargetingTests: XCTestCase {
     }
 
     func testFrequency() {
-        let d = UserDefaults(suiteName: "trail.test.\(UUID().uuidString)")!
+        let d = UserDefaults(suiteName: "wakeline.test.\(UUID().uuidString)")!
         let store = FrequencyStore(defaults: d)
         let once = FlowConfig(id: "f1", version: 1, type: "MODAL",
                               targeting: Targeting(audience: nil, match: nil, rules: nil),

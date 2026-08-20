@@ -7,9 +7,9 @@ import Foundation
 final class UserStore {
     private let defaults: UserDefaults
     private let lock = NSRecursiveLock()
-    private let anonKey = "trail.anonId"
-    private let extKey = "trail.externalId"
-    private let traitsKey = "trail.traits"
+    private let anonKey = "wakeline.anonId"
+    private let extKey = "wakeline.externalId"
+    private let traitsKey = "wakeline.traits"
 
     private var _anonId: String
     private var _externalId: String?

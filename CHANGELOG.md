@@ -4,7 +4,7 @@
 
 Initial release — native iOS SDK (v0 vertical slice).
 
-- `Trail.shared` API: `start`, `identify`, `track`, `screen`, `show`, `reset`, `flush`.
+- `Wakeline.shared` API: `start`, `identify`, `track`, `screen`, `show`, `reset`, `flush`.
 - Fetches published flows + project theme from `/api/sdk/flows`; batched analytics
   to `/api/ingest`; cross-device frequency state via `/api/sdk/state`.
 - Targeting engine (audience + AND/OR trait rules + URL glob) ported from the web

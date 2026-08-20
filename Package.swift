@@ -1,17 +1,17 @@
 // swift-tools-version:5.7
 import PackageDescription
 
-// Trail iOS SDK — native, no-code in-app onboarding for iOS apps.
+// Wakeline iOS SDK — native, no-code in-app onboarding for iOS apps.
 // Talks to the same public API as the web SDK (/api/sdk/flows, /api/sdk/state,
 // /api/ingest) and renders guides as native SwiftUI views.
 let package = Package(
-    name: "TrailSDK",
+    name: "WakelineSDK",
     platforms: [.iOS(.v15)],
     products: [
-        .library(name: "TrailSDK", targets: ["TrailSDK"]),
+        .library(name: "WakelineSDK", targets: ["WakelineSDK"]),
     ],
     targets: [
-        .target(name: "TrailSDK"),
-        .testTarget(name: "TrailSDKTests", dependencies: ["TrailSDK"]),
+        .target(name: "WakelineSDK"),
+        .testTarget(name: "WakelineSDKTests", dependencies: ["WakelineSDK"]),
     ]
 )

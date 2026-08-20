@@ -5,7 +5,7 @@ import Foundation
 /// presentation callbacks into analytics events + cross-device state writes.
 @MainActor
 final class FlowEngine: PresenterDelegate {
-    private let api: TrailAPI
+    private let api: WakelineAPI
     private let store: UserStore
     private let frequency: FrequencyStore
     private let events: EventQueue
@@ -15,7 +15,7 @@ final class FlowEngine: PresenterDelegate {
     private(set) var flows: [FlowConfig] = []
     private var currentScreen: String?
 
-    init(api: TrailAPI, store: UserStore, frequency: FrequencyStore,
+    init(api: WakelineAPI, store: UserStore, frequency: FrequencyStore,
          events: EventQueue, projectTheme: [String: JSONValue]) {
         self.api = api
         self.store = store

@@ -64,7 +64,7 @@ enum Targeting2 {
     }
 
     /// Minimal glob: `*` matches any run of characters. Matched against the
-    /// screen name the host app passes to `Trail.screen(_:)`.
+    /// screen name the host app passes to `Wakeline.screen(_:)`.
     static func matchUrl(_ pattern: String, path: String) -> Bool {
         let escaped = NSRegularExpression.escapedPattern(for: pattern)
             .replacingOccurrences(of: "\\*", with: ".*")

@@ -4,7 +4,7 @@ import SwiftUI
 /// fallback for step types the native renderer doesn't yet specialize.
 struct ModalView: View {
     let step: StepConfig
-    let theme: TrailTheme
+    let theme: WakelineTheme
     @ObservedObject var presenter: Presenter
 
     private var c: StepContent { step.content }
